@@ -8,6 +8,11 @@ void initChunk(Chunk* chunk) {
   chuck->code = NULL;
 }
 
+void freeChunk(Chunk* chunk) {
+  FREE_ARRAY(uint8_t, chunk->code, chunk->capacity);
+  initChunk(chunk);
+}
+
 void writeChunk(Chunk* chunk, uint_8 byte) {
   if (chunk->capacity < chunk->count + 1) {
     int oldCapacity = chunk->capacity;
